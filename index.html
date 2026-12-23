@@ -190,6 +190,8 @@
     .selected-product { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; background: rgba(255,255,255,.05); padding: 8px 10px; }
     .selected-product span { line-height: 1.35; }
     .remove-product { width: 28px; height: 28px; flex: 0 0 28px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: transparent; color: white; }
+    .remove-product:hover { border-color: #e8a39a; background: #a54b43; }
+    .remove-product:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     .no-products { color: #aaaab2; font-size: 13px; padding: 5px 0; }
     .order-form { padding: 38px; display: grid; gap: 14px; }
     .field { display: grid; gap: 7px; }
@@ -858,20 +860,6 @@
       document.querySelector("#cartCount").textContent = cart.length;
       document.querySelector("#summaryCount").textContent = cart.length;
       const total = cart.reduce((sum, item) => sum + item.price, 0);
-      const savedOrders = JSON.parse(localStorage.getItem("styleMobileOrders") || "[]");
-      savedOrders.unshift({
-        id: Date.now(),
-        date: new Date().toISOString(),
-        name: data.get("name").trim(),
-        phone: data.get("phone").trim(),
-        brand,
-        model: data.get("model").trim(),
-        address: data.get("address").trim(),
-        products: cart.map(item => ({ name: item.name, price: item.price })),
-        total,
-        channel: data.get("deliveryChannel")
-      });
-      localStorage.setItem("styleMobileOrders", JSON.stringify(savedOrders));
       document.querySelector("#summaryTotal").textContent = total + " جنيه";
 
       const selectedProducts = document.querySelector("#selectedProducts");
@@ -882,8 +870,8 @@
 
       selectedProducts.innerHTML = cart.map((item, index) => `
         <div class="selected-product">
-          <span>${item.name} — ${item.price} جنيه</span>
-          <button class="remove-product" type="button" data-index="${index}" aria-label="إزالة ${item.name}">×</button>
+          <span>${escapeHtml(item.name)} — ${item.price} جنيه</span>
+          <button class="remove-product" type="button" data-index="${index}" aria-label="إزالة ${escapeHtml(item.name)}" title="إلغاء هذا الجراب">×</button>
         </div>
       `).join("");
     }
@@ -925,6 +913,20 @@ ${productsText}
       const mailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=aasd51506@gmail.com&su=${mailSubject}&body=${mailBody}`;
 
       const deliveryChannel = data.get("deliveryChannel");
+      const savedOrders = JSON.parse(localStorage.getItem("styleMobileOrders") || "[]");
+      savedOrders.unshift({
+        id: Date.now(),
+        date: new Date().toISOString(),
+        name: data.get("name").trim(),
+        phone: data.get("phone").trim(),
+        brand,
+        model: data.get("model").trim(),
+        address: data.get("address").trim(),
+        products: cart.map(item => ({ name: item.name, price: item.price })),
+        total,
+        channel: deliveryChannel
+      });
+      localStorage.setItem("styleMobileOrders", JSON.stringify(savedOrders));
       window.open(deliveryChannel === "gmail" ? mailUrl : whatsappUrl, "_blank", "noopener");
       event.target.reset();
       document.querySelector("#otherBrandField").classList.add("hidden");
