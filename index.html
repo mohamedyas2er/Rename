@@ -6,14 +6,14 @@
   <title>style.mobile | جرابات موبايلات بجميع الأنواع</title>
   <style>
     :root {
-      --ink: #252525;
-      --muted: #77736d;
-      --cream: #f7f5f0;
+      --ink: #18233a;
+      --muted: #687188;
+      --cream: #f5f1e6;
       --card: #fff;
-      --line: #ece8df;
-      --accent: #b89573;
-      --accent-dark: #977653;
-      --shadow: 0 14px 40px rgba(69, 58, 43, .08);
+      --line: #e5decf;
+      --accent: #d4af37;
+      --accent-dark: #9e7a15;
+      --shadow: 0 14px 40px rgba(20, 32, 67, .12);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -21,8 +21,8 @@
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .container { width: min(1180px, calc(100% - 32px)); margin: auto; }
-    .topbar { background: #ede7dc; text-align: center; font-size: 13px; padding: 8px 16px; color: #686157; }
-    .header { height: 76px; background: rgba(247,245,240,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); }
+    .topbar { background: linear-gradient(90deg,#10172b,#1e315c,#10172b); text-align: center; font-size: 13px; padding: 9px 16px; color: #fff8d8; letter-spacing: .2px; }
+    .header { height: 76px; background: rgba(255,253,247,.94); border-bottom: 1px solid #dacb99; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(18,28,57,.06); }
     .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
     .brand { text-decoration: none; color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
     .brand span { color: var(--accent); }
@@ -47,6 +47,70 @@
     .account-form input:focus { border-color: var(--accent); }
     .account-submit { height: 50px; border: 0; border-radius: 11px; background: var(--accent); color: white; font-weight: 900; }
     .account-message { min-height: 20px; margin: 4px 0 0; color: #a04d45; font-size: 13px; }
+    .admin-button { height: 44px; border: 1px solid #d7c8b6; border-radius: 999px; background: #fff8ee; color: var(--accent-dark); padding: 0 16px; font-weight: 900; }
+    .logout-button { height: 44px; border: 1px solid #e2c9c5; border-radius: 999px; background: #fff7f5; color: #9a463d; padding: 0 16px; font-weight: 900; }
+    .admin-modal { width: min(520px, calc(100% - 24px)); border: 0; border-radius: 20px; padding: 0; color: var(--ink); box-shadow: 0 24px 80px rgba(28,24,18,.22); }
+    .admin-modal::backdrop { background: rgba(37,37,37,.48); backdrop-filter: blur(5px); }
+    .admin-card { position: relative; background: var(--card); padding: 28px; }
+    .admin-lock { display: grid; gap: 12px; }
+    .admin-lock.hidden, .admin-panel.hidden { display: none; }
+    .admin-panel { display: grid; gap: 14px; }
+    .admin-panel-form { display: grid; gap: 12px; }
+    .admin-panel-form input, .admin-panel-form select { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7; padding: 0 14px; outline: 0; }
+    .admin-panel-form input:focus, .admin-panel-form select:focus { border-color: var(--accent); }
+    .admin-image-picker { display: grid; gap: 8px; }
+    .admin-image-picker input[type="file"] { height: auto; padding: 9px; cursor: pointer; }
+    .admin-image-preview { width: 100%; height: 160px; display: none; border: 1px solid var(--line); border-radius: 10px; object-fit: cover; background: #f2efe8; }
+    .admin-image-preview.visible { display: block; }
+    .admin-panel-form textarea { width: 100%; min-height: 82px; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7; padding: 12px 14px; outline: 0; resize: vertical; }
+    .admin-panel-form textarea:focus { border-color: var(--accent); }
+    .product-detail-modal { width: min(900px, calc(100% - 24px)); border: 0; border-radius: 22px; padding: 0; color: var(--ink); box-shadow: 0 24px 80px rgba(28,24,18,.24); }
+    .product-detail-modal::backdrop { background: rgba(37,37,37,.62); backdrop-filter: blur(7px); }
+    .product-detail-card { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; min-height: 480px; background: var(--card); overflow: hidden; }
+    .product-detail-image-wrap { min-height: 480px; background: #f2efe8; }
+    .product-detail-image { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
+    .product-detail-info { display: flex; flex-direction: column; justify-content: center; padding: 42px; }
+    .product-detail-info h2 { margin: 8px 0 12px; font-size: 30px; line-height: 1.25; }
+    .product-detail-category { color: var(--accent-dark); font-weight: 900; }
+    .product-detail-price { margin: 18px 0; font-size: 24px; font-weight: 900; }
+    .product-detail-specs { margin: 0; color: var(--muted); line-height: 1.9; white-space: pre-line; }
+    .similar-models { margin-top: 14px; color: var(--ink); font-size: 14px; line-height: 1.7; }
+    .similar-models strong { display: block; margin-bottom: 4px; }
+    .similar-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+    .similar-product { border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7; overflow: hidden; padding: 0; text-align: right; color: var(--ink); }
+    .similar-product img { width: 100%; height: 70px; display: block; object-fit: cover; object-position: center; background: #f2efe8; }
+    .similar-product span { min-height: 44px; display: flex; align-items: center; padding: 7px; font-size: 12px; font-weight: 800; line-height: 1.35; }
+    .new-year-banner { min-height: 92px; display: flex; align-items: center; justify-content: center; gap: 16px; margin: 18px auto 0; border: 1px solid #d7c26b; border-radius: 18px; background: linear-gradient(135deg,#10172b 0%,#203a70 55%,#10172b 100%); color: #fff5c2; text-align: center; box-shadow: 0 14px 34px rgba(27,43,84,.18); position: relative; overflow: hidden; }
+    .new-year-banner::before, .new-year-banner::after { content:"✦"; position:absolute; color:#e7cf62; font-size:32px; opacity:.8; }
+    .new-year-banner::before { right:28px; top:12px; }
+    .new-year-banner::after { left:28px; bottom:10px; }
+    .new-year-banner strong { display:block; font-size:22px; }
+    .new-year-banner span { color:#fff; font-size:14px; }
+    .christmas-sky { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; }
+    .christmas-fall { position: absolute; top: -90px; color: #fff; text-shadow: 0 2px 10px rgba(18,35,72,.18); opacity: .9; animation: christmasFall var(--fall-duration, 12s) linear var(--fall-delay, 0s) infinite; }
+    .christmas-fall.gold { color: #dfc36a; }
+    .christmas-fall.green { color: #4f8066; }
+    @keyframes christmasFall {
+      0% { transform: translate3d(0, -90px, 0) rotate(0deg); }
+      50% { transform: translate3d(var(--drift, 40px), 55vh, 0) rotate(180deg); }
+      100% { transform: translate3d(calc(var(--drift, 40px) * -1), calc(100vh + 100px), 0) rotate(360deg); }
+    }
+    .product-art { cursor: zoom-in; }
+    @media (max-width: 700px) {
+      .product-detail-card { grid-template-columns: 1fr; }
+      .product-detail-image-wrap { min-height: 330px; height: 330px; }
+      .product-detail-info { padding: 24px; }
+      .product-detail-info h2 { font-size: 24px; }
+    }
+    .admin-submit { height: 50px; border: 0; border-radius: 11px; background: var(--ink); color: white; font-weight: 900; }
+    .admin-message { min-height: 20px; margin: 0; color: #a04d45; font-size: 13px; }
+    .admin-product-list { display: grid; gap: 8px; max-height: 180px; overflow-y: auto; }
+    .admin-product-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+    .delete-admin-product { border: 0; border-radius: 8px; background: #f1deda; color: #9a463d; padding: 7px 10px; font-weight: 800; }
+    .edit-admin-product { border: 1px solid var(--line); border-radius: 8px; background: var(--cream); color: var(--accent-dark); padding: 7px 10px; font-weight: 800; }
+    .edit-admin-button { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--accent-dark); font-size: 17px; }
+    body.admin-session .edit-admin-button { display: grid; place-items: center; }
+    .product-actions { display: flex; align-items: center; gap: 7px; }
     .forgot-password { border: 0; background: transparent; color: var(--accent-dark); padding: 4px 0; text-align: right; font-size: 13px; }
     .forgot-password:hover { text-decoration: underline; }
     .reset-steps { display: grid; gap: 12px; }
@@ -102,12 +166,13 @@
     }
     .product:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
     .product-art { height: 210px; display: grid; place-items: center; background: #f2efe8; position: relative; }
-    .case { width: 118px; height: 170px; border-radius: 18px 18px 24px 24px; border: 7px solid #3b3b3b; background: var(--case-color, #ddd); box-shadow: 0 14px 25px rgba(0,0,0,.12); position: relative; }
-    .case::before { content:""; position:absolute; width:44px; height:44px; border-radius:50%; border:4px solid #272727; right:-12px; top:18px; background:inherit; box-shadow:0 54px 0 -4px #272727, 0 54px 0 0 inherit; }
-    .case-image { width: 118px; height: 170px; border-radius: 18px 18px 24px 24px; border: 7px solid #3b3b3b; object-fit: contain; object-position: center; background: #f2efe8; box-shadow: 0 14px 25px rgba(0,0,0,.12); transition: transform .35s cubic-bezier(.2,.75,.25,1), border-color .35s ease, border-width .35s ease, box-shadow .35s ease; }
-    .product:hover .case-image { transform: scale(1.12) rotate(-2deg) translateY(-4px); border-color: transparent; border-width: 0; box-shadow: 0 22px 35px rgba(37,37,37,.16); }
+    .case { width: 100%; height: 100%; border: 0; border-radius: 0; background: var(--case-color, #ddd); box-shadow: none; position: relative; }
+    .case::before { content: none; }
+    .case-image { width: 100%; height: 210px; min-height: 210px; max-height: 210px; display: block; border: 0; border-radius: 0; object-fit: cover; object-position: center; background: #f2efe8; box-shadow: none; transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease; }
+    .product:hover .case-image { transform: scale(1.04); box-shadow: none; }
     .product-body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
     .product-type { color: var(--muted); font-size: 12px; }
+    .product-art .product-type { position: absolute; right: 12px; bottom: 10px; z-index: 3; max-width: calc(100% - 24px); border: 1px solid rgba(37,37,37,.08); border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); padding: 6px 10px; font-size: 12px; font-weight: 900; line-height: 1; box-shadow: 0 6px 18px rgba(37,37,37,.08); }
     .product h3 { height: 44px; display: flex; align-items: flex-start; margin: 7px 0 12px; font-size: 16px; line-height: 1.35; overflow: hidden; }
     .product-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .price { font-weight: 900; }
@@ -134,6 +199,18 @@
     .field textarea { min-height: 82px; resize: vertical; }
     .other-brand-field.hidden { display: none; }
     .submit-order { height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: white; font-weight: 900; }
+    .about { padding: 70px 0; background: #ede7dc; }
+    .about-card { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 44px; }
+    .about h2 { margin: 8px 0 16px; font-size: 38px; }
+    .about p { margin: 0; color: #666157; line-height: 2; }
+    .about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .about-value { min-height: 130px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 20px; }
+    .about-value strong { display: block; margin-bottom: 8px; color: var(--accent-dark); font-size: 18px; }
+    .about-value span { color: var(--muted); line-height: 1.8; }
+    .delivery-channel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .channel-option { min-height: 48px; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 800; }
+    .channel-option:has(input:checked) { border-color: var(--accent); background: #f4ede4; color: var(--accent-dark); }
+    .channel-option input { width: 18px; height: 18px; accent-color: var(--accent); }
     footer { border-top: 1px solid var(--line); padding: 24px 0; text-align: center; color: var(--muted); background: var(--card); }
 
     @media (max-width: 980px) {
@@ -152,6 +229,8 @@
       .brand { font-size: 20px; }
       .cart-button { height: 40px; padding: 0 11px; }
       .account-button { height: 40px; padding: 0 12px; font-size: 13px; }
+      .admin-button { height: 40px; padding: 0 10px; font-size: 12px; }
+      .logout-button { height: 40px; padding: 0 10px; font-size: 12px; }
       .hero { grid-template-columns: 1fr; min-height: auto; padding: 38px 0 24px; text-align: center; }
       .hero-copy { margin: auto; }
       .hero h1 { font-size: 43px; }
@@ -169,18 +248,25 @@
       .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
       .product { min-height: 0; }
       .product-art { height: 170px; }
-      .case { width: 92px; height: 138px; border-width: 6px; }
-      .case-image { width: 92px; height: 138px; border-width: 6px; }
-      .case::before { width: 34px; height: 34px; right:-9px; box-shadow:0 43px 0 -3px #272727,0 43px 0 0 inherit; }
+      .case { width: 100%; height: 100%; }
+      .case-image { width: 100%; height: 170px; min-height: 170px; max-height: 170px; }
       .product-body { padding: 12px; }
       .product h3 { height: 38px; min-height: 38px; margin: 5px 0 8px; font-size: 14px; }
       .order { padding: 44px 0; }
       .order-card { grid-template-columns: 1fr; }
       .order-info, .order-form { padding: 24px; }
+      .about { padding: 44px 0; }
+      .about-card { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+      .about h2 { font-size: 30px; }
+      .about-values { grid-template-columns: 1fr; }
+      .new-year-banner { min-height: 82px; margin-top: 12px; border-radius: 14px; }
+      .new-year-banner strong { font-size: 17px; }
+      .new-year-banner span { font-size: 12px; }
     }
   </style>
 </head>
 <body>
+  <div class="christmas-sky" id="christmasSky" aria-hidden="true"></div>
   <div class="topbar">توصيل الطلبات للمحافظات • الدفع عند الاستلام حسب التغطية</div>
   <header class="header">
     <nav class="nav container" aria-label="القائمة الرئيسية">
@@ -188,15 +274,23 @@
       <div class="nav-links">
         <a href="#shop">المنتجات</a>
         <a href="#order">الطلب</a>
+        <a href="#about">من نحن</a>
       </div>
       <div class="nav-actions">
         <button class="account-button" id="accountButton" type="button">تسجيل حساب</button>
+        <button class="admin-button" id="adminButton" type="button" hidden>لوحة الأدمن</button>
+        <button class="logout-button" id="logoutButton" type="button" hidden>تسجيل خروج</button>
         <button class="cart-button" type="button" onclick="document.querySelector('#order').scrollIntoView()">
           سلة <span class="cart-count" id="cartCount">0</span>
         </button>
       </div>
     </nav>
   </header>
+
+  <div class="container new-year-banner" role="banner" aria-label="تهنئة السنة الجديدة">
+    <strong>كل عام وأنتم بخير 🎆</strong>
+    <span>استعدوا لسنة جديدة بتصاميم جديدة وعروض مميزة</span>
+  </div>
 
   <dialog class="account-modal" id="accountModal">
     <div class="modal-card">
@@ -226,8 +320,9 @@
           <input name="email" type="email" required placeholder="البريد الإلكتروني للحساب">
         </div>
         <div class="reset-step" data-reset-step="2">
-          <h3>تأكيد الهاتف</h3>
-          <input name="phone" type="tel" required inputmode="tel" placeholder="رقم الهاتف المسجل">
+          <h3>رمز التحقق من Gmail</h3>
+          <input name="code" type="text" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="أدخل رمز التحقق المكون من 6 أرقام">
+          <button class="forgot-password" id="resendResetCode" type="button">إعادة إرسال الرمز عبر Gmail</button>
         </div>
         <div class="reset-step" data-reset-step="3">
           <h3>كلمة مرور جديدة</h3>
@@ -240,12 +335,65 @@
     </div>
   </dialog>
 
+  <dialog class="admin-modal" id="adminModal">
+    <div class="admin-card">
+      <button class="modal-close" id="closeAdminModal" type="button" aria-label="إغلاق">×</button>
+      <h2>لوحة الأدمن</h2>
+      <p class="modal-subtitle">أضف جرابات جديدة وستظهر مباشرة في المتجر.</p>
+      <div class="admin-panel hidden" id="adminPanel">
+        <form class="admin-panel-form" id="adminProductForm">
+          <input name="editSource" type="hidden" value="">
+          <input name="editId" type="hidden" value="">
+          <input name="name" type="text" required minlength="2" placeholder="اسم الجراب">
+          <select name="category" required>
+            <option value="" selected disabled>اختر الشركة</option>
+            <option value="iPhone">iPhone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Xiaomi">Xiaomi</option>
+            <option value="Realme">Realme</option>
+            <option value="OPPO">OPPO</option>
+            <option value="Huawei">Huawei</option>
+          </select>
+          <input name="price" type="number" required min="1" placeholder="السعر بالجنيه">
+          <textarea name="specs" placeholder="مواصفات الجراب (الخامة، الحماية، الموديلات المتوافقة...)"></textarea>
+          <textarea name="compatibleModels" placeholder="موديلات الهواتف المتوافقة، افصل بينها بفاصلة"></textarea>
+          <input name="image" type="url" placeholder="رابط صورة الجراب (اختياري)">
+          <div class="admin-image-picker">
+            <label for="adminImageFile">أو ارفع صورة من الجهاز</label>
+            <input id="adminImageFile" name="imageFile" type="file" accept="image/*">
+            <img class="admin-image-preview" id="adminImagePreview" alt="معاينة صورة الجراب">
+          </div>
+          <button class="admin-submit" type="submit">إضافة الجراب</button>
+        </form>
+        <div class="admin-product-list" id="adminProductList"></div>
+      </div>
+      <p class="admin-message" id="adminMessage"></p>
+    </div>
+  </dialog>
+
+  <dialog class="product-detail-modal" id="productDetailModal">
+    <div class="product-detail-card">
+      <button class="modal-close" id="closeProductDetail" type="button" aria-label="إغلاق">×</button>
+      <div class="product-detail-image-wrap">
+        <img class="product-detail-image" id="productDetailImage" alt="">
+      </div>
+      <div class="product-detail-info">
+        <span class="product-detail-category" id="productDetailCategory"></span>
+        <h2 id="productDetailName"></h2>
+        <div class="product-detail-price" id="productDetailPrice"></div>
+        <p class="product-detail-specs" id="productDetailSpecs"></p>
+        <div class="similar-models" id="similarModels"></div>
+        <div class="similar-products" id="similarProducts"></div>
+      </div>
+    </div>
+  </dialog>
+
   <main>
     <section class="container hero">
       <div class="hero-copy">
-        <div class="eyebrow">جرابات بتناسب ذوقك</div>
-        <h1>حماية هادية، وتصميم أنيق</h1>
-        <p>جرابات لجميع أنواع الهواتف، بتصاميم مختلفة وجودة مناسبة للحماية والاستخدام اليومي.</p>
+        <div class="eyebrow">احتفل معنا بسنة جديدة ✨</div>
+        <h1>حماية أنيقة لبداية سنة جميلة</h1>
+        <p>جرابات لجميع أنواع الهواتف، بتصاميم احتفالية وجودة مناسبة للحماية والاستخدام اليومي.</p>
         <div class="hero-actions">
           <a class="primary" href="#shop">تسوّق الآن</a>
           <a class="secondary" href="#order">اطلب من هنا</a>
@@ -280,6 +428,8 @@
             <option value="Samsung">Samsung</option>
             <option value="Xiaomi">Xiaomi</option>
             <option value="Realme">Realme</option>
+            <option value="OPPO">OPPO</option>
+            <option value="Huawei">Huawei</option>
           </select>
         </div>
         <div class="product-grid" id="productGrid">
@@ -332,6 +482,21 @@
       </div>
     </section>
 
+    <section class="about" id="about">
+      <div class="container about-card">
+        <div>
+          <span class="eyebrow">تعرف علينا</span>
+          <h2>من نحن</h2>
+          <p>style.mobile متجر متخصص في توفير جرابات الهواتف بتصاميم عملية وأنيقة تناسب مختلف الأذواق والموديلات. نحرص على عرض الخامات بوضوح، وتسهيل الاختيار، والتواصل السريع مع عملائنا لتأكيد تفاصيل كل طلب قبل التوصيل.</p>
+        </div>
+        <div class="about-values">
+          <div class="about-value"><strong>اختيار واضح</strong><span>جرابات متنوعة ومقسمة حسب الشركة والموديل.</span></div>
+          <div class="about-value"><strong>جودة الاهتمام</strong><span>نعرض تفاصيل كل جراب والصورة والمواصفات بوضوح.</span></div>
+          <div class="about-value"><strong>خدمة سهلة</strong><span>تأكيد الطلب عبر واتساب أو جيميل والدفع عند الاستلام حسب التغطية.</span></div>
+        </div>
+      </div>
+    </section>
+
     <section class="order" id="order">
       <div class="container order-card">
         <div class="order-info">
@@ -368,6 +533,13 @@
           </div>
           <div class="field"><label for="model">موديل الهاتف</label><input id="model" name="model" required placeholder="مثال: iPhone 15 أو Samsung A55"></div>
           <div class="field"><label for="address">العنوان والمحافظة</label><textarea id="address" name="address" required placeholder="اكتب عنوان التوصيل بالتفصيل"></textarea></div>
+          <div class="field">
+            <label>طريقة إرسال الطلب</label>
+            <div class="delivery-channel">
+              <label class="channel-option"><input type="radio" name="deliveryChannel" value="whatsapp" required checked> واتساب</label>
+              <label class="channel-option"><input type="radio" name="deliveryChannel" value="gmail" required> جيميل</label>
+            </div>
+          </div>
           <button class="submit-order" type="submit">تأكيد الطلب</button>
         </form>
       </div>
@@ -377,15 +549,181 @@
 
   <script>
     const cart = [];
+    const christmasShapes = ["❄","✦","●","🎄","🎁","★"];
+    const christmasSky = document.querySelector("#christmasSky");
+    christmasShapes.forEach((shape, shapeIndex) => {
+      for (let index = 0; index < 5; index++) {
+        const item = document.createElement("span");
+        item.className = `christmas-fall ${shapeIndex % 3 === 0 ? "gold" : shapeIndex % 3 === 1 ? "green" : ""}`;
+        item.textContent = shape;
+        item.style.left = `${(shapeIndex * 17 + index * 11) % 100}%`;
+        item.style.fontSize = `${12 + ((shapeIndex + index) % 4) * 8}px`;
+        item.style.setProperty("--fall-duration", `${9 + ((shapeIndex + index) % 7)}s`);
+        item.style.setProperty("--fall-delay", `${-((shapeIndex * 3 + index * 2) % 12)}s`);
+        item.style.setProperty("--drift", `${25 + ((shapeIndex + index) % 5) * 14}px`);
+        christmasSky.appendChild(item);
+      }
+    });
     const searchInput = document.querySelector("#searchInput");
-    const products = [...document.querySelectorAll(".product")];
+    let products = [...document.querySelectorAll(".product")];
     const categories = document.querySelector("#categories");
     const searchSuggestions = document.querySelector("#searchSuggestions");
     let activeCategory = "الكل";
     let activeSuggestionIndex = -1;
+    const customProductsKey = "styleMobileCustomProducts";
+    const productOverridesKey = "styleMobileProductOverrides";
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function bindDynamicProductEvents() {
+      document.querySelectorAll(".add-button").forEach(button => {
+        if (button.dataset.bound === "true") return;
+        button.dataset.bound = "true";
+        button.addEventListener("click", () => {
+          cart.push({ name: button.dataset.name, price: Number(button.dataset.price) });
+          updateCart();
+          button.textContent = "✓";
+          setTimeout(() => button.textContent = "+", 700);
+        });
+      });
+    }
+
+    function positionProductBrands() {
+      document.querySelectorAll(".product").forEach((product, index) => {
+        if (!product.dataset.specs) {
+          product.dataset.specs = `جراب مناسب لشركة ${product.dataset.category}\nخامة عالية الجودة وتصميم عملي للحماية اليومية`;
+        }
+        if (!product.dataset.compatibleModels) product.dataset.compatibleModels = "";
+        if (!product.dataset.editSource) {
+          product.dataset.editSource = product.dataset.custom === "true" ? "custom" : "static";
+          product.dataset.editId = product.dataset.custom === "true"
+            ? String(Number([...product.parentElement.children].filter(item => item.dataset.custom === "true").indexOf(product)))
+            : String(index);
+        }
+        const brand = product.querySelector(":scope > .product-body > .product-type");
+        const art = product.querySelector(":scope > .product-art");
+        if (brand && art) art.appendChild(brand);
+        const foot = product.querySelector(".product-foot");
+        const addButton = product.querySelector(".add-button");
+        if (foot && addButton && !foot.querySelector(".product-actions")) {
+          const actions = document.createElement("div");
+          actions.className = "product-actions";
+          foot.appendChild(actions);
+          actions.appendChild(addButton);
+        }
+        if (foot) {
+          let editButton = foot.querySelector(".edit-admin-button");
+          if (!editButton) {
+            editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "edit-admin-button";
+            editButton.setAttribute("aria-label", "تعديل بيانات الجراب");
+            editButton.textContent = "✎";
+            editButton.dataset.editSource = product.dataset.editSource;
+            editButton.dataset.editId = product.dataset.editId;
+            foot.querySelector(".product-actions")?.appendChild(editButton);
+          }
+        }
+      });
+    }
 
     function normalizeText(value) {
       return value.trim().toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه");
+    }
+
+    function getCustomProducts() {
+      try {
+        return JSON.parse(localStorage.getItem(customProductsKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomProducts(items) {
+      localStorage.setItem(customProductsKey, JSON.stringify(items));
+    }
+
+    function getProductOverrides() {
+      try {
+        return JSON.parse(localStorage.getItem(productOverridesKey) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProductOverrides(overrides) {
+      localStorage.setItem(productOverridesKey, JSON.stringify(overrides));
+    }
+
+    function applyStaticOverrides() {
+      const overrides = getProductOverrides();
+      document.querySelectorAll(".product:not([data-custom='true'])").forEach((product, index) => {
+        product.dataset.editSource = "static";
+        product.dataset.editId = String(index);
+        const override = overrides[String(index)];
+        if (!override) return;
+        product.dataset.category = override.category;
+        product.dataset.name = `${override.category} ${override.name}`;
+        product.dataset.specs = override.specs || "";
+        product.dataset.compatibleModels = override.compatibleModels || "";
+        const brand = product.querySelector(".product-type");
+        const name = product.querySelector("h3");
+        const price = product.querySelector(".price");
+        const addButton = product.querySelector(".add-button");
+        const image = product.querySelector(".case-image");
+        if (brand) brand.textContent = override.category;
+        if (name) name.textContent = override.name;
+        if (price) price.textContent = `${override.price} جنيه`;
+        if (addButton) {
+          addButton.dataset.name = `${override.name} ${override.category}`;
+          addButton.dataset.price = String(override.price);
+        }
+        if (override.image && image) image.src = override.image;
+        if (override.image && !image) {
+          const art = product.querySelector(".product-art");
+          art.innerHTML = `<img class="case-image" src="${escapeHtml(override.image)}" alt="${escapeHtml(override.name)}">`;
+        }
+      });
+    }
+
+    function renderCustomProducts() {
+      applyStaticOverrides();
+      document.querySelectorAll(".product[data-custom='true']").forEach(item => item.remove());
+      const customItems = getCustomProducts();
+      customItems.forEach((item, index) => {
+        const article = document.createElement("article");
+        article.className = "product";
+        article.dataset.custom = "true";
+        article.dataset.category = item.category;
+        article.dataset.name = `${item.category} ${item.name}`;
+        article.dataset.specs = item.specs || "";
+        article.dataset.compatibleModels = item.compatibleModels || "";
+        const art = item.image
+          ? `<img class="case-image" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">`
+          : '<div class="case" style="--case-color:#b9c8c2"></div>';
+        article.innerHTML = `
+          <div class="product-art">${art}</div>
+          <div class="product-body">
+            <div class="product-type">${escapeHtml(item.category)}</div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <div class="product-foot">
+              <span class="price">${Number(item.price)} جنيه</span>
+              <button class="add-button" type="button" aria-label="أضف للطلب" data-name="${escapeHtml(item.name)} ${escapeHtml(item.category)}" data-price="${Number(item.price)}">+</button>
+            </div>
+          </div>`;
+        document.querySelector("#productGrid").appendChild(article);
+      });
+      products = [...document.querySelectorAll(".product")];
+      bindDynamicProductEvents();
+      positionProductBrands();
+      filterProducts();
+      renderAdminProductList();
     }
 
     function getAvailableSuggestions(query) {
@@ -439,13 +777,14 @@
     }
 
     function filterProducts() {
-      const query = searchInput.value.trim().toLower();
+      const query = searchInput.value.trim().toLowerCase();
       let visibleCount = 0;
       products.forEach(product => {
         const matchesCategory = activeCategory === "الكل" || product.dataset.category === activeCategory;
-        const matchesSearch = product.dataset.name.toLower().includes(query);
+        const matchesSearch = product.dataset.name.toLowerCase().includes(query);
         const visible = matchesCategory && matchesSearch;
         product.style.display = visible ? "" : "none";
+        product.hidden = !visible;
         if (visible) visibleCount++;
       });
       document.querySelector("#emptyState").style.display = visibleCount ? "none" : "block";
@@ -513,19 +852,26 @@
       });
     });
 
-    document.querySelectorAll(".add-button").forEach(button => {
-      button.addEventListener("click", () => {
-        cart.push({ name: button.dataset.name, price: Number(button.dataset.price) });
-        updateCart();
-        button.textContent = "✓";
-        setTimeout(() => button.textContent = "+", 700);
-      });
-    });
+    bindDynamicProductEvents();
 
     function updateCart() {
       document.querySelector("#cartCount").textContent = cart.length;
       document.querySelector("#summaryCount").textContent = cart.length;
       const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const savedOrders = JSON.parse(localStorage.getItem("styleMobileOrders") || "[]");
+      savedOrders.unshift({
+        id: Date.now(),
+        date: new Date().toISOString(),
+        name: data.get("name").trim(),
+        phone: data.get("phone").trim(),
+        brand,
+        model: data.get("model").trim(),
+        address: data.get("address").trim(),
+        products: cart.map(item => ({ name: item.name, price: item.price })),
+        total,
+        channel: data.get("deliveryChannel")
+      });
+      localStorage.setItem("styleMobileOrders", JSON.stringify(savedOrders));
       document.querySelector("#summaryTotal").textContent = total + " جنيه";
 
       const selectedProducts = document.querySelector("#selectedProducts");
@@ -551,7 +897,35 @@
 
     document.querySelector("#orderForm").addEventListener("submit", event => {
       event.preventDefault();
-      alert("تم استلام طلبك بنجاح. سنتواصل معك لتأكيد التفاصيل.");
+      const data = new FormData(event.target);
+      const brand = data.get("brand") === "other"
+        ? data.get("otherBrand").trim()
+        : data.get("brand");
+      const productsText = cart.length
+        ? cart.map((item, index) => `${index + 1}- ${item.name} — ${item.price} جنيه`).join("\n")
+        : "لم يتم اختيار جرابات";
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const orderDetails =
+`طلب جراب جديد
+
+الاسم: ${data.get("name").trim()}
+الهاتف: ${data.get("phone").trim()}
+شركة الهاتف: ${brand}
+موديل الهاتف: ${data.get("model").trim()}
+العنوان: ${data.get("address").trim()}
+
+الجرابات:
+${productsText}
+
+الإجمالي: ${total} جنيه`;
+
+      const whatsappUrl = `https://wa.me/201284858786?text=${encodeURIComponent(orderDetails)}`;
+      const mailSubject = encodeURIComponent("طلب جراب جديد من style.mobile");
+      const mailBody = encodeURIComponent(orderDetails);
+      const mailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=aasd51506@gmail.com&su=${mailSubject}&body=${mailBody}`;
+
+      const deliveryChannel = data.get("deliveryChannel");
+      window.open(deliveryChannel === "gmail" ? mailUrl : whatsappUrl, "_blank", "noopener");
       event.target.reset();
       document.querySelector("#otherBrandField").classList.add("hidden");
       document.querySelector("#otherBrand").required = false;
@@ -570,8 +944,274 @@
       if (showOtherBrand) otherBrandInput.focus();
     });
 
+    const adminModal = document.querySelector("#adminModal");
+    const adminButton = document.querySelector("#adminButton");
+    const adminPanel = document.querySelector("#adminPanel");
+    const adminProductForm = document.querySelector("#adminProductForm");
+    const adminProductList = document.querySelector("#adminProductList");
+    const adminMessage = document.querySelector("#adminMessage");
+    const adminImageFile = document.querySelector("#adminImageFile");
+    const adminImagePreview = document.querySelector("#adminImagePreview");
+    let selectedAdminImage = "";
+    const productDetailModal = document.querySelector("#productDetailModal");
+    const productDetailImage = document.querySelector("#productDetailImage");
+    const productDetailCategory = document.querySelector("#productDetailCategory");
+    const productDetailName = document.querySelector("#productDetailName");
+    const productDetailPrice = document.querySelector("#productDetailPrice");
+    const productDetailSpecs = document.querySelector("#productDetailSpecs");
+    const similarModels = document.querySelector("#similarModels");
+    const similarProducts = document.querySelector("#similarProducts");
+    let adminUnlocked = false;
+    const adminEmail = "aasd51506@gmail.com";
+    const adminPassword = "123456789";
+
+    function isAdminUser() {
+      const currentUser = JSON.parse(localStorage.getItem("styleMobileCurrentUser") || "null");
+      return Boolean(currentUser && currentUser.email?.trim().toLowerCase() === adminEmail);
+    }
+
+    adminImageFile.addEventListener("change", () => {
+      const file = adminImageFile.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        adminMessage.textContent = "يرجى اختيار ملف صورة فقط.";
+        adminImageFile.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedAdminImage = String(reader.result);
+        adminImagePreview.src = selectedAdminImage;
+        adminImagePreview.classList.add("visible");
+        adminProductForm.elements.image.value = "";
+        adminMessage.textContent = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    adminProductForm.elements.image.addEventListener("input", () => {
+      if (adminProductForm.elements.image.value.trim()) {
+        selectedAdminImage = "";
+        adminImageFile.value = "";
+        adminImagePreview.removeAttribute("src");
+        adminImagePreview.classList.remove("visible");
+      }
+    });
+
+    function renderAdminProductList() {
+      const customItems = getCustomProducts();
+      const staticRows = [...document.querySelectorAll(".product:not([data-custom='true'])")].map((product, index) => ({
+        name: product.querySelector("h3").textContent.trim(),
+        category: product.dataset.category,
+        price: Number(product.querySelector(".add-button").dataset.price),
+        source: "static",
+        id: String(index)
+      }));
+      const customRows = customItems.map((item, index) => ({ ...item, source: "custom", id: String(index), price: Number(item.price) }));
+      adminProductList.innerHTML = [...staticRows, ...customRows].map(item => `
+        <div class="admin-product-row">
+          <span>${escapeHtml(item.name)} — ${escapeHtml(item.category)} — ${Number(item.price)} جنيه</span>
+          <span>
+            <button class="edit-admin-product" type="button" data-source="${item.source}" data-id="${item.id}">تعديل</button>
+            ${item.source === "custom" ? `<button class="delete-admin-product" type="button" data-index="${item.id}">حذف</button>` : ""}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    adminButton.addEventListener("click", () => {
+      if (!isAdminUser()) {
+        alert("لوحة الأدمن متاحة فقط للحساب المخصص.");
+        accountModal.showModal();
+        return;
+      }
+      window.location.href = "admin.html";
+    });
+    document.querySelector("#closeAdminModal").addEventListener("click", () => adminModal.close());
+    adminModal.addEventListener("click", event => {
+      if (event.target === adminModal) adminModal.close();
+    });
+
+    function openProductDetail(product) {
+      const image = product.querySelector(".case-image");
+      const caseElement = product.querySelector(".case");
+      productDetailCategory.textContent = product.dataset.category;
+      productDetailName.textContent = product.querySelector("h3").textContent.trim();
+      productDetailPrice.textContent = `${product.querySelector(".add-button").dataset.price} جنيه`;
+      productDetailSpecs.textContent = product.dataset.specs || "جراب عالي الجودة مناسب للاستخدام اليومي.";
+      const compatible = (product.dataset.compatibleModels || "").split(",").map(model => model.trim()).filter(Boolean);
+      similarModels.innerHTML = compatible.length
+        ? `<strong>موديلات متوافقة</strong>${compatible.join(" • ")}`
+        : "";
+      const suggestions = [...document.querySelectorAll(".product")]
+        .filter(item => item !== product && item.style.display !== "none")
+        .filter(item => compatible.length
+          ? compatible.some(model => (item.dataset.compatibleModels || "").toLowerCase().includes(model.toLowerCase()))
+          : item.dataset.category === product.dataset.category)
+        .slice(0, 3);
+      let fallbackSuggestions = suggestions;
+      if (!fallbackSuggestions.length) {
+        fallbackSuggestions = [...document.querySelectorAll(".product")]
+          .filter(item => item !== product && item.dataset.category === product.dataset.category)
+          .slice(0, 3);
+      }
+      similarProducts.innerHTML = fallbackSuggestions.map((item, index) => {
+        const image = item.querySelector(".case-image");
+        const name = item.querySelector("h3").textContent.trim();
+        const imageSrc = image?.src || "";
+        return `<button class="similar-product" type="button" data-suggestion="${index}">
+          ${imageSrc ? `<img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(name)}">` : ""}
+          <span>${escapeHtml(name)}</span>
+        </button>`;
+      }).join("");
+      similarProducts.dataset.suggestions = JSON.stringify(fallbackSuggestions.map(item => [...document.querySelectorAll(".product")].indexOf(item)));
+      if (image) {
+        productDetailImage.src = image.src;
+      } else if (caseElement) {
+        const color = getComputedStyle(caseElement).getPropertyValue("--case-color").trim() || "#b9c8c2";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900"><rect width="900" height="900" fill="#f2efe8"/><rect x="280" y="110" width="340" height="680" rx="62" fill="${color}" stroke="#272727" stroke-width="24"/><circle cx="610" cy="225" r="72" fill="#272727"/></svg>`;
+        productDetailImage.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+      productDetailModal.showModal();
+    }
+
+    document.querySelector("#closeProductDetail").addEventListener("click", () => productDetailModal.close());
+    productDetailModal.addEventListener("click", event => {
+      const suggestion = event.target.closest(".similar-product");
+      if (suggestion) {
+        const indexes = JSON.parse(similarProducts.dataset.suggestions || "[]");
+        const product = [...document.querySelectorAll(".product")][indexes[Number(suggestion.dataset.suggestion)]];
+        if (product) openProductDetail(product);
+        return;
+      }
+      if (event.target === productDetailModal) productDetailModal.close();
+    });
+
+    function openProductEditor(source, id) {
+      if (!isAdminUser()) return;
+      adminUnlocked = true;
+      adminPanel.classList.remove("hidden");
+      const sourceInput = adminProductForm.querySelector('[name="editSource"]');
+      const idInput = adminProductForm.querySelector('[name="editId"]');
+      sourceInput.value = source;
+      idInput.value = id;
+      let item;
+      if (source === "custom") {
+        item = getCustomProducts()[Number(id)];
+      } else {
+        const product = [...document.querySelectorAll(".product:not([data-custom='true'])")][Number(id)];
+        item = product ? {
+          name: product.querySelector("h3").textContent.trim(),
+          category: product.dataset.category,
+          price: Number(product.querySelector(".add-button").dataset.price),
+          image: product.querySelector(".case-image")?.src || "",
+          specs: product.dataset.specs || "",
+          compatibleModels: product.dataset.compatibleModels || ""
+        } : null;
+      }
+      if (!item) return;
+      adminProductForm.elements.name.value = item.name;
+      adminProductForm.elements.category.value = item.category;
+      adminProductForm.elements.price.value = item.price;
+      adminProductForm.elements.specs.value = item.specs || "";
+      adminProductForm.elements.compatibleModels.value = item.compatibleModels || "";
+      adminProductForm.elements.image.value = item.image || "";
+      selectedAdminImage = item.image && item.image.startsWith("data:image/") ? item.image : "";
+      adminImageFile.value = "";
+      if (selectedAdminImage) {
+        adminImagePreview.src = selectedAdminImage;
+        adminImagePreview.classList.add("visible");
+      } else {
+        adminImagePreview.removeAttribute("src");
+        adminImagePreview.classList.remove("visible");
+      }
+      adminProductForm.querySelector(".admin-submit").textContent = "حفظ التعديل";
+      adminModal.showModal();
+    }
+
+    document.querySelector("#productGrid").addEventListener("click", event => {
+      const editButton = event.target.closest(".edit-admin-button");
+      if (editButton) {
+        openProductEditor(editButton.dataset.editSource, editButton.dataset.editId);
+        return;
+      }
+      const productArt = event.target.closest(".product-art");
+      if (productArt) openProductDetail(productArt.closest(".product"));
+    });
+
+    adminProductList.addEventListener("click", event => {
+      const editButton = event.target.closest(".edit-admin-product");
+      if (editButton) {
+        openProductEditor(editButton.dataset.source, editButton.dataset.id);
+        return;
+      }
+      const deleteButton = event.target.closest(".delete-admin-product");
+      if (!deleteButton) return;
+      const customItems = getCustomProducts();
+      customItems.splice(Number(deleteButton.dataset.index), 1);
+      saveCustomProducts(customItems);
+      renderCustomProducts();
+      adminMessage.style.color = "#4f7a61";
+      adminMessage.textContent = "تم حذف الجراب.";
+      setTimeout(() => adminMessage.style.color = "", 1200);
+    });
+
+    adminProductForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!adminUnlocked) return;
+      const data = new FormData(event.target);
+      const item = {
+        name: data.get("name").trim(),
+        category: data.get("category"),
+        price: Number(data.get("price")),
+        image: selectedAdminImage || data.get("image").trim(),
+        specs: data.get("specs").trim(),
+        compatibleModels: data.get("compatibleModels").trim()
+      };
+      if (!item.name || !item.category || !item.price) return;
+      const editSource = data.get("editSource");
+      const editId = data.get("editId");
+      if (editSource) {
+        if (editSource === "custom") {
+          const customItems = getCustomProducts();
+          if (!customItems[Number(editId)]) return;
+          customItems[Number(editId)] = item;
+          saveCustomProducts(customItems);
+        } else {
+          const overrides = getProductOverrides();
+          overrides[editId] = item;
+          saveProductOverrides(overrides);
+        }
+        event.target.querySelector('[name="editSource"]').value = "";
+        event.target.querySelector('[name="editId"]').value = "";
+        event.target.querySelector(".admin-submit").textContent = "إضافة الجراب";
+        selectedAdminImage = "";
+        adminImageFile.value = "";
+        adminImagePreview.removeAttribute("src");
+        adminImagePreview.classList.remove("visible");
+        renderCustomProducts();
+        adminMessage.style.color = "#4f7a61";
+        adminMessage.textContent = "تم حفظ التعديل بنجاح.";
+        setTimeout(() => adminMessage.style.color = "", 1200);
+        return;
+      }
+      const customItems = getCustomProducts();
+      customItems.push(item);
+      saveCustomProducts(customItems);
+      event.target.reset();
+      selectedAdminImage = "";
+      adminImageFile.value = "";
+      adminImagePreview.removeAttribute("src");
+      adminImagePreview.classList.remove("visible");
+      renderCustomProducts();
+      adminMessage.style.color = "#4f7a61";
+      adminMessage.textContent = "تم إضافة الجراب بنجاح.";
+      setTimeout(() => adminMessage.style.color = "", 1200);
+    });
+
     const accountModal = document.querySelector("#accountModal");
     const accountButton = document.querySelector("#accountButton");
+    const logoutButton = document.querySelector("#logoutButton");
     const accountMessage = document.querySelector("#accountMessage");
     const registerForm = document.querySelector("#registerForm");
     const loginForm = document.querySelector("#loginForm");
@@ -580,12 +1220,22 @@
     const resetForm = document.querySelector("#resetForm");
     const forgotPasswordButton = document.querySelector("#forgotPasswordButton");
     const resetNextButton = document.querySelector("#resetNextButton");
+    const resendResetCode = document.querySelector("#resendResetCode");
     let resetStep = 1;
     let resetAccount = null;
+    let resetCode = "";
+    let resetCodeExpiry = 0;
 
     function refreshAccountButton() {
       const currentUser = JSON.parse(localStorage.getItem("styleMobileCurrentUser") || "null");
       accountButton.textContent = currentUser ? "مرحبًا، " + currentUser.name : "تسجيل حساب";
+      adminButton.hidden = !isAdminUser();
+      logoutButton.hidden = !currentUser;
+      document.body.classList.toggle("admin-session", isAdminUser());
+      if (!isAdminUser()) {
+        adminUnlocked = false;
+        adminPanel.classList.add("hidden");
+      }
     }
 
     async function hashPassword(password) {
@@ -594,7 +1244,36 @@
       return Array.from(new Uint8Array(digest)).map(byte => byte.toString(16).padStart(2, "0")).join("");
     }
 
+    async function ensureAdminAccount() {
+      const savedAccounts = JSON.parse(localStorage.getItem("styleMobileAccounts") || "[]");
+      const passwordHash = await hashPassword(adminPassword);
+      let adminAccount = savedAccounts.find(item => item.email === adminEmail);
+      if (adminAccount) {
+        adminAccount.passwordHash = passwordHash;
+        adminAccount.name = adminAccount.name || "الأدمن";
+        adminAccount.phone = adminAccount.phone || "";
+      } else {
+        adminAccount = {
+          name: "الأدمن",
+          email: adminEmail,
+          phone: "",
+          passwordHash
+        };
+        savedAccounts.push(adminAccount);
+      }
+      localStorage.setItem("styleMobileAccounts", JSON.stringify(savedAccounts));
+    }
+
     accountButton.addEventListener("click", () => accountModal.showModal());
+    logoutButton.addEventListener("click", () => {
+      localStorage.removeItem("styleMobileCurrentUser");
+      adminUnlocked = false;
+      adminPanel.classList.add("hidden");
+      document.body.classList.remove("admin-session");
+      if (adminModal.open) adminModal.close();
+      refreshAccountButton();
+      alert("تم تسجيل الخروج بنجاح.");
+    });
     document.querySelector("#closeAccountModal").addEventListener("click", () => accountModal.close());
     accountModal.addEventListener("click", event => {
       if (event.target === accountModal) accountModal.close();
@@ -621,11 +1300,28 @@
       accountMessage.textContent = "";
       resetStep = 1;
       resetAccount = null;
+      resetCode = "";
+      resetCodeExpiry = 0;
       resetForm.querySelectorAll("[data-reset-step]").forEach(step => {
         step.classList.toggle("active", step.dataset.resetStep === "1");
       });
       resetNextButton.textContent = "التالي";
     });
+
+    function sendResetCodeByGmail() {
+      if (!resetAccount) return;
+      resetCode = String(Math.floor(100000 + Math.random() * 900000));
+      resetCodeExpiry = Date.now() + 10 * 60 * 1000;
+      const subject = encodeURIComponent("رمز استعادة كلمة المرور - style.mobile");
+      const body = encodeURIComponent(`رمز استعادة كلمة المرور هو: ${resetCode}\n\nرمز صالح للاستخدام في نفس جلسة استعادة الحساب.`);
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(resetAccount.email)}&su=${subject}&body=${body}`,
+        "_blank",
+        "noopener"
+      );
+    }
+
+    resendResetCode.addEventListener("click", sendResetCodeByGmail);
 
     resetNextButton.addEventListener("click", async () => {
       const savedAccounts = JSON.parse(localStorage.getItem("styleMobileAccounts") || "[]");
@@ -638,22 +1334,30 @@
           return;
         }
         const email = emailInput.value.trim().toLowerCase();
+        if (email === adminEmail) {
+          accountMessage.textContent = "كلمة مرور حساب الأدمن لا يمكن تغييرها من هنا.";
+          return;
+        }
         resetAccount = savedAccounts.find(item => item.email === email);
         if (!resetAccount) {
           accountMessage.textContent = "لا يوجد حساب مسجل بهذا البريد الإلكتروني.";
           return;
         }
+        sendResetCodeByGmail();
       }
 
       if (resetStep === 2) {
-        const phoneInput = resetForm.querySelector('[data-reset-step="2"] input');
-        if (!phoneInput.checkValidity()) {
-          phoneInput.reportValidity();
+        const codeInput = resetForm.querySelector('[data-reset-step="2"] input');
+        if (!codeInput.checkValidity()) {
+          codeInput.reportValidity();
           return;
         }
-        const phone = phoneInput.value.trim();
-        if (!resetAccount || resetAccount.phone !== phone) {
-          accountMessage.textContent = "رقم الهاتف غير مطابق للحساب.";
+        if (!resetCode || Date.now() > resetCodeExpiry) {
+          accountMessage.textContent = "انتهت صلاحية رمز التحقق. أعد إرسال رمز جديد.";
+          return;
+        }
+        if (codeInput.value.trim() !== resetCode) {
+          accountMessage.textContent = "رمز التحقق غير صحيح.";
           return;
         }
       }
@@ -671,6 +1375,8 @@
         }
         resetAccount.passwordHash = await hashPassword(passwordInput.value);
         localStorage.setItem("styleMobileAccounts", JSON.stringify(savedAccounts));
+        resetCode = "";
+        resetCodeExpiry = 0;
         resetForm.reset();
         resetForm.classList.add("hidden");
         showAccountForm("login");
@@ -690,11 +1396,17 @@
     registerForm.addEventListener("submit", async event => {
       event.preventDefault();
       const data = new FormData(event.target);
+      const email = data.get("email").trim().toLowerCase();
+      const password = data.get("password");
+      if (email === adminEmail && password !== adminPassword) {
+        accountMessage.textContent = "كلمة مرور حساب الأدمن يجب أن تكون 123456789.";
+        return;
+      }
       const account = {
         name: data.get("name").trim(),
-        email: data.get("email").trim().toLowerCase(),
+        email,
         phone: data.get("phone").trim(),
-        passwordHash: await hashPassword(data.get("password"))
+        passwordHash: await hashPassword(password)
       };
       const savedAccounts = JSON.parse(localStorage.getItem("styleMobileAccounts") || "[]");
       if (savedAccounts.some(item => item.email === account.email)) {
@@ -708,7 +1420,9 @@
       event.target.reset();
       refreshAccountButton();
       accountModal.close();
+      if (email === adminEmail) window.location.href = "admin.html";
       alert("تم إنشاء حسابك بنجاح.");
+      if (email === adminEmail) window.location.href = "admin.html";
     });
 
     loginForm.addEventListener("submit", async event => {
@@ -728,7 +1442,11 @@
       accountModal.close();
     });
 
-    refreshAccountButton();
+    ensureAdminAccount().finally(() => {
+      refreshAccountButton();
+      renderCustomProducts();
+      positionProductBrands();
+    });
   </script>
 </body>
 </html>
